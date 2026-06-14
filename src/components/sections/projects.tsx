@@ -14,11 +14,11 @@ const STATUS_COLORS: Record<string, string> = {
 };
 
 const PROJECT_GRADIENTS = [
-  'linear-gradient(135deg, rgba(0,209,255,0.15), rgba(123,97,255,0.1))',
-  'linear-gradient(135deg, rgba(125,255,179,0.12), rgba(0,209,255,0.08))',
-  'linear-gradient(135deg, rgba(123,97,255,0.15), rgba(239,68,68,0.08))',
-  'linear-gradient(135deg, rgba(245,158,11,0.12), rgba(239,68,68,0.08))',
-  'linear-gradient(135deg, rgba(239,68,68,0.1), rgba(123,97,255,0.12))',
+  'linear-gradient(135deg, rgba(24, 24, 27, 0.05), rgba(63, 63, 70, 0.03))',
+  'linear-gradient(135deg, rgba(15, 23, 42, 0.04), rgba(51, 65, 85, 0.02))',
+  'linear-gradient(135deg, rgba(39, 39, 42, 0.05), rgba(82, 82, 91, 0.03))',
+  'linear-gradient(135deg, rgba(17, 24, 39, 0.04), rgba(55, 65, 81, 0.02))',
+  'linear-gradient(135deg, rgba(23, 23, 23, 0.05), rgba(64, 64, 64, 0.03))',
 ];
 
 export default function ProjectsSection() {
@@ -139,8 +139,8 @@ export default function ProjectsSection() {
                     position: 'absolute',
                     inset: 0,
                     backgroundImage: `
-                      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)
+                      linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px)
                     `,
                     backgroundSize: '32px 32px',
                   }} />

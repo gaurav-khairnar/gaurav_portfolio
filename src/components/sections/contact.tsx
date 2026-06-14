@@ -7,8 +7,8 @@ import { PROFILE } from '@/data/portfolio';
 import toast from 'react-hot-toast';
 
 const SOCIAL_LINKS = [
-  { icon: GitBranch, label: 'GitHub', handle: '@gaurav-khairnar', href: PROFILE.GitBranch, color: 'var(--text-primary)' },
-  { icon: Link, label: 'Link', handle: 'in/gaurav-khairnar', href: PROFILE.Link, color: '#0A66C2' },
+  { icon: GitBranch, label: 'GitHub', handle: '@gaurav-khairnar', href: PROFILE.github, color: 'var(--text-primary)' },
+  { icon: Link, label: 'LinkedIn', handle: 'in/gaurav-khairnar', href: PROFILE.linkedin, color: '#0A66C2' },
   { icon: Mail, label: 'Email', handle: PROFILE.email, href: `mailto:${PROFILE.email}`, color: 'var(--accent-cyan)' },
 ];
 
@@ -35,7 +35,7 @@ export default function ContactSection() {
 
   const fadeUp = (delay = 0) => ({
     hidden: { opacity: 0, y: 30, filter: 'blur(6px)' },
-    show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.7, delay, ease: [0.23, 1, 0.32, 1] } },
+    show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.7, delay, ease: [0.23, 1, 0.32, 1] as any } },
   });
 
   return (

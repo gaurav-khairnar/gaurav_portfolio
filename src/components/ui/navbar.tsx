@@ -81,7 +81,7 @@ export default function Navbar() {
                 alignItems: 'center',
                 gap: 4,
                 padding: '6px 8px',
-                background: 'rgba(17, 24, 39, 0.4)',
+                background: 'rgba(0, 0, 0, 0.03)',
                 border: '1px solid var(--border)',
                 borderRadius: 999,
                 backdropFilter: 'blur(12px)',
@@ -98,8 +98,9 @@ export default function Navbar() {
                     fontWeight: 500,
                     borderRadius: 999,
                     border: 'none',
-                    background: active === link.href ? 'rgba(0, 209, 255, 0.12)' : 'transparent',
-                    color: active === link.href ? 'var(--accent-cyan)' : 'var(--text-secondary)',
+                    background: active === link.href ? '#FFFFFF' : 'transparent',
+                    color: active === link.href ? 'var(--text-primary)' : 'var(--text-secondary)',
+                    boxShadow: active === link.href ? '0 2px 8px rgba(0,0,0,0.06)' : 'none',
                     cursor: 'none',
                     transition: 'all 0.2s ease',
                     whiteSpace: 'nowrap',
@@ -109,7 +110,7 @@ export default function Navbar() {
                   }}
                   onMouseLeave={e => {
                     (e.target as HTMLButtonElement).style.color =
-                      active === link.href ? 'var(--accent-cyan)' : 'var(--text-secondary)';
+                      active === link.href ? 'var(--text-primary)' : 'var(--text-secondary)';
                   }}
                 >
                   {link.label}
@@ -166,7 +167,7 @@ export default function Navbar() {
               left: 0,
               right: 0,
               zIndex: 99,
-              background: 'rgba(11, 15, 25, 0.97)',
+              background: 'rgba(255, 255, 255, 0.97)',
               backdropFilter: 'blur(20px)',
               borderBottom: '1px solid var(--border)',
               padding: '20px 24px',
@@ -186,7 +187,7 @@ export default function Navbar() {
                   padding: '14px 0',
                   fontSize: 18,
                   fontWeight: 600,
-                  color: active === link.href ? 'var(--accent-cyan)' : 'var(--text-primary)',
+                  color: active === link.href ? 'var(--text-primary)' : 'var(--text-secondary)',
                   background: 'none',
                   border: 'none',
                   borderBottom: '1px solid var(--border)',

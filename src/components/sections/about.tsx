@@ -129,7 +129,7 @@ export default function AboutSection() {
                 display: 'inline-flex', alignItems: 'center', gap: 8,
                 fontSize: 15, fontWeight: 600, color: 'var(--accent-cyan)', textDecoration: 'none',
               }}
-              whileHover={{ gap: '14px' } as object}
+              whileHover={{ gap: '14px' } as any}
               data-cursor-hover
             >
               Let&apos;s connect <ArrowRight size={16} />

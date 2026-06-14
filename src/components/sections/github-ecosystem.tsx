@@ -75,7 +75,7 @@ function ContributionHeatmap({ weeks }: { weeks: GitHubData['contributions'] }) 
               if (!day) return <div key={wi} style={{ width: 11, height: 11, flexShrink: 0 }} />;
               const count = day.contributionCount;
               const bgColor = count === 0
-                ? 'rgba(255,255,255,0.04)'
+                ? 'rgba(0,0,0,0.04)'
                 : count < 3 ? 'rgba(0,209,255,0.2)'
                 : count < 6 ? 'rgba(0,209,255,0.4)'
                 : count < 10 ? 'rgba(0,209,255,0.7)'
@@ -128,7 +128,7 @@ function StatCard({ icon: Icon, label, value, color, delay }: {
   return (
     <motion.div
       ref={ref}
-      className="glass-card"
+      className="warm-card"
       style={{ padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 16 }}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -252,7 +252,7 @@ export default function GitHubEcosystem() {
 
         {/* Contribution Heatmap */}
         <motion.div
-          className="glass-card"
+          className="warm-card"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -290,7 +290,7 @@ export default function GitHubEcosystem() {
         <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 24 }}>
           {/* Top Repos */}
           <motion.div
-            className="glass-card"
+            className="warm-card"
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -312,7 +312,7 @@ export default function GitHubEcosystem() {
                     justifyContent: 'space-between',
                     alignItems: 'center',
                     padding: '12px 16px',
-                    background: 'rgba(255,255,255,0.03)',
+                    background: '#FAFAFA',
                     borderRadius: 12,
                     border: '1px solid var(--border)',
                     textDecoration: 'none',
@@ -350,7 +350,7 @@ export default function GitHubEcosystem() {
 
           {/* Language Stats */}
           <motion.div
-            className="glass-card"
+            className="warm-card"
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -370,7 +370,7 @@ export default function GitHubEcosystem() {
                       <span style={{ fontSize: 13, color: 'var(--text-primary)', fontWeight: 500 }}>{lang}</span>
                       <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{pct}%</span>
                     </div>
-                    <div style={{ height: 4, background: 'rgba(255,255,255,0.06)', borderRadius: 999, overflow: 'hidden' }}>
+                    <div style={{ height: 4, background: 'rgba(0,0,0,0.06)', borderRadius: 999, overflow: 'hidden' }}>
                       <motion.div
                         initial={{ width: 0 }}
                         whileInView={{ width: `${pct}%` }}

@@ -4,37 +4,37 @@
    DESIGN TOKENS — GAURAV PORTFOLIO
    ============================================ */
 :root {
-  /* Core Palette */
-  --bg-primary: #0B0F19;
-  --bg-secondary: #111827;
-  --bg-card: #131C2E;
-  --bg-glass: rgba(17, 24, 39, 0.6);
+  /* Core Palette (Premium Light) */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #FAFAFA;
+  --bg-card: #FFFFFF;
+  --bg-glass: rgba(255, 255, 255, 0.85);
 
-  /* Accents */
-  --accent-cyan: #00D1FF;
-  --accent-purple: #7B61FF;
-  --accent-green: #7DFFB3;
-  --accent-cyan-dim: rgba(0, 209, 255, 0.15);
-  --accent-purple-dim: rgba(123, 97, 255, 0.15);
-  --accent-green-dim: rgba(125, 255, 179, 0.1);
+  /* Accents (Sleek & Professional) */
+  --accent-cyan: #2563EB; /* Royal Blue */
+  --accent-purple: #4F46E5; /* Deep Indigo */
+  --accent-green: #10B981; /* Emerald */
+  --accent-cyan-dim: rgba(37, 99, 235, 0.08);
+  --accent-purple-dim: rgba(79, 70, 229, 0.08);
+  --accent-green-dim: rgba(16, 185, 129, 0.08);
 
   /* Text */
-  --text-primary: #EAF2FF;
-  --text-secondary: #94A3B8;
-  --text-muted: #4B5563;
+  --text-primary: #0F172A; /* Slate 900 */
+  --text-secondary: #475569; /* Slate 600 */
+  --text-muted: #94A3B8; /* Slate 400 */
 
   /* Status */
-  --success: #22C55E;
+  --success: #10B981;
   --warning: #F59E0B;
   --error: #EF4444;
 
   /* Borders */
-  --border: rgba(255, 255, 255, 0.06);
-  --border-accent: rgba(0, 209, 255, 0.2);
+  --border: rgba(15, 23, 42, 0.06);
+  --border-accent: rgba(37, 99, 235, 0.15);
 
-  /* Gradients */
-  --gradient-hero: linear-gradient(135deg, #00D1FF 0%, #7B61FF 50%, #7DFFB3 100%);
-  --gradient-card: linear-gradient(135deg, rgba(0,209,255,0.05) 0%, rgba(123,97,255,0.05) 100%);
+  /* Gradients & Grading */
+  --gradient-hero: linear-gradient(135deg, #0F172A 0%, #334155 100%);
+  --gradient-card: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(250,250,250,1) 100%);
 
   /* Spacing */
   --section-padding: 120px;
@@ -45,10 +45,11 @@
   --radius-pill: 999px;
   --radius-sm: 10px;
 
-  /* Shadows */
-  --shadow-glow-cyan: 0 0 40px rgba(0, 209, 255, 0.15);
-  --shadow-glow-purple: 0 0 40px rgba(123, 97, 255, 0.15);
-  --shadow-card: 0 4px 40px rgba(0, 0, 0, 0.4);
+  /* Shadows (UX Grading) */
+  --shadow-glow-cyan: 0 0 40px rgba(37, 99, 235, 0.08);
+  --shadow-glow-purple: 0 0 40px rgba(79, 70, 229, 0.08);
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.08);
 }
 
 /* ============================================
@@ -218,27 +219,41 @@ body {
 }
 
 /* ============================================
-   GLASS CARDS
+   GLASS CARDS & WARM CARDS
    ============================================ */
 .glass-card {
   background: var(--bg-glass);
   border: 1px solid var(--border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-radius: var(--radius-card);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 .glass-card:hover {
   border-color: var(--border-accent);
-  box-shadow: var(--shadow-glow-cyan);
+  box-shadow: var(--shadow-card);
+}
+
+.warm-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.warm-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
 }
 
 /* ============================================
    TYPOGRAPHY UTILITIES
    ============================================ */
 .text-gradient-cyan {
-  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -367,28 +382,52 @@ body {
 }
 
 /* ============================================
+   SELECTION
+   ============================================ */
+::selection {
+  background: var(--accent-cyan);
+  color: #FFFFFF;
+}
+::-moz-selection {
+  background: var(--accent-cyan);
+  color: #FFFFFF;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-100% - 24px)); }
+}
+
+@keyframes marquee-reverse {
+  0% { transform: translateX(calc(-100% - 24px)); }
+  100% { transform: translateX(0); }
+}
+
+/* ============================================
    BUTTONS
    ============================================ */
 .btn-primary {
+  background: var(--accent-cyan);
+  color: #FFFFFF;
+  border: 1px solid var(--accent-cyan);
+  padding: 12px 28px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 14px 28px;
-  background: var(--accent-cyan);
-  color: #0B0F19;
-  font-weight: 700;
-  font-size: 14px;
-  border-radius: 999px;
-  border: none;
-  cursor: none;
-  transition: all 0.3s ease;
-  letter-spacing: 0.3px;
+  gap: 10px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
 }
 
 .btn-primary:hover {
-  background: #33D9FF;
-  box-shadow: 0 8px 30px rgba(0, 209, 255, 0.4);
   transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+  background: var(--accent-purple);
+  border-color: var(--accent-purple);
 }
 
 .btn-outline {
@@ -421,19 +460,20 @@ body {
   border-radius: var(--radius-card);
   background: var(--bg-card);
   border: 1px solid var(--border);
-  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
 }
 
 .project-card:hover {
-  border-color: rgba(0, 209, 255, 0.3);
-  transform: translateY(-8px);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), var(--shadow-glow-cyan);
+  border-color: var(--border-accent);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
 }
 
 .project-card .overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 40%, rgba(11, 15, 25, 0.95) 100%);
+  background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.05) 100%);
 }
 
 /* ============================================
@@ -449,7 +489,7 @@ body {
 }
 
 .navbar.scrolled {
-  background: rgba(11, 15, 25, 0.85);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);

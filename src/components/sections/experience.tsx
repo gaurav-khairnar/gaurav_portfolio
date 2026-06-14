@@ -69,7 +69,7 @@ export default function ExperienceSection() {
                 top: 0,
                 bottom: 0,
                 width: 2,
-                background: 'linear-gradient(180deg, var(--accent-cyan), var(--accent-purple), transparent)',
+                background: 'var(--border)',
                 transformOrigin: 'top',
               }}
             />
@@ -91,12 +91,12 @@ export default function ExperienceSection() {
                         width: 42,
                         height: 42,
                         borderRadius: '50%',
-                        background: `${item.color}15`,
-                        border: `2px solid ${item.color}40`,
+                        background: '#FFFFFF',
+                        border: `2px solid ${item.color}`,
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        boxShadow: `0 0 20px ${item.color}20`,
+                        boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
                         position: 'relative',
                         zIndex: 1,
                       }}>
@@ -106,7 +106,7 @@ export default function ExperienceSection() {
 
                     {/* Content */}
                     <motion.div
-                      className="glass-card"
+                      className="warm-card"
                       style={{ padding: '18px 20px', flex: 1 }}
                       whileHover={{ x: 4, borderColor: `${item.color}30` }}
                     >

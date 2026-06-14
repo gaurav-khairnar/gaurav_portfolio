@@ -1,5 +1,6 @@
 export const GITHUB_USERNAME = 'gaurav-khairnar';
 
+
 export const PROFILE = {
   name: 'Gaurav Khairnar',
   title: 'AI Engineer & Full Stack Developer',
@@ -15,9 +16,9 @@ export const PROFILE = {
   bio: `I'm a Computer Engineering student entering my third year, passionate about building systems that matter. From AI-powered applications to full-stack platforms, I architect solutions that combine technical depth with product thinking. Active in open source, ACM leadership, and the broader developer community.`,
   vision: `My goal is to bridge the gap between cutting-edge AI research and real-world product development — building tools, platforms, and systems that empower engineers and businesses alike.`,
   location: 'India',
-  email: 'gaurav.khairnar@email.com',
+  email: 'khairnargaurav040@gmail.com',
   github: 'https://github.com/gaurav-khairnar',
-  linkedin: 'https://linkedin.com/in/gaurav-khairnar',
+  linkedin: 'www.linkedin.com/in/gaurav-khairnar777',
   currentFocus: 'Building Agentic AI Systems + LogicLoop Platform',
   currentlyLearning: 'LangGraph · Advanced RAG · System Design',
   availableFor: 'Internships · Freelance · Open Source Collaboration',

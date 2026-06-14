@@ -71,8 +71,8 @@ export default function Footer() {
           {/* Social + scroll to top */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             {[
-              { icon: GitBranch, href: PROFILE.GitBranch, label: 'GitHub' },
-              { icon: Link, href: PROFILE.Link, label: 'Link' },
+              { icon: GitBranch, href: PROFILE.github, label: 'GitHub' },
+              { icon: Link, href: PROFILE.linkedin, label: 'LinkedIn' },
               { icon: Mail, href: `mailto:${PROFILE.email}`, label: 'Email' },
             ].map(({ icon: Icon, href, label }) => (
               <a
