@@ -74,7 +74,7 @@ const barVariant = {
   hidden: { width: 0 },
   show: (level: number) => ({
     width: `${level}%`,
-    transition: { duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 },
+    transition: { duration: 1, ease: [0.16, 1, 0.3, 1] as const, delay: 0.2 },
   })
 };
 

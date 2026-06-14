@@ -26,7 +26,7 @@ export default function HeroSection() {
   const yBadge2 = useTransform(scrollY, [0, 1000], [0, -40]);
 
   // Premium editorial animation configurations
-  const springConfig = { type: 'spring', stiffness: 100, damping: 20 };
+  const springConfig = { type: 'spring' as const, stiffness: 100, damping: 20 };
   
   const containerVariants = {
     hidden: {},
