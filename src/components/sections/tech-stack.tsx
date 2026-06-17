@@ -7,58 +7,24 @@ import { ease } from '@/lib/animations';
 // Derived data structure for the premium skill cards
 const SKILL_GROUPS = [
   {
-    title: 'FRONTEND & WEB',
-    skills: [
-      { name: 'Next.js & React', level: 95 },
-      { name: 'TypeScript', level: 90 },
-      { name: 'Tailwind CSS', level: 92 },
-      { name: 'Framer Motion & Three.js', level: 82 },
-    ]
+    title: 'Mobile Development',
+    skills: ['Flutter', 'Dart', 'Kotlin', 'Android'],
   },
   {
-    title: 'BACKEND & APIs',
-    skills: [
-      { name: 'Node.js & Express', level: 90 },
-      { name: 'REST APIs & GraphQL', level: 88 },
-      { name: 'WebSockets', level: 85 },
-      { name: 'Microservices & Queues', level: 82 },
-    ]
+    title: 'Web Development',
+    skills: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML/CSS'],
   },
   {
-    title: 'MOBILE DEVELOPMENT',
-    skills: [
-      { name: 'Flutter & Dart', level: 94 },
-      { name: 'React Native', level: 85 },
-      { name: 'Firebase integration', level: 88 },
-      { name: 'Mobile UI/UX', level: 90 },
-    ]
+    title: 'Backend & APIs',
+    skills: ['PHP', 'MySQL', 'Firebase', 'REST APIs', 'Node.js'],
   },
   {
-    title: 'AI & MACHINE LEARNING',
-    skills: [
-      { name: 'Python', level: 92 },
-      { name: 'OpenAI API & LangChain', level: 88 },
-      { name: 'TensorFlow & Scikit-learn', level: 85 },
-      { name: 'OpenCV (Computer Vision)', level: 82 },
-    ]
+    title: 'AI & Exploring',
+    skills: ['OpenRouter', 'Gemini API', 'OpenCV', 'LLM Integration'],
   },
   {
-    title: 'CLOUD & DEVOPS',
-    skills: [
-      { name: 'Docker & Linux', level: 86 },
-      { name: 'AWS Infrastructure', level: 82 },
-      { name: 'CI/CD (GitHub Actions)', level: 88 },
-      { name: 'Vercel & Render', level: 92 },
-    ]
-  },
-  {
-    title: 'DATABASES',
-    skills: [
-      { name: 'MongoDB', level: 92 },
-      { name: 'PostgreSQL', level: 85 },
-      { name: 'Redis', level: 82 },
-      { name: 'Supabase', level: 86 },
-    ]
+    title: 'Tools & Others',
+    skills: ['Git', 'GitHub', 'Figma', 'Canva', 'Postman', 'Arduino'],
   },
 ];
 
@@ -69,14 +35,6 @@ const fadeUp = (delay = 0) => ({
     transition: { duration: 0.6, delay, ease },
   },
 });
-
-const barVariant = {
-  hidden: { width: 0 },
-  show: (level: number) => ({
-    width: `${level}%`,
-    transition: { duration: 1, ease: [0.16, 1, 0.3, 1] as const, delay: 0.2 },
-  })
-};
 
 export default function TechStackSection() {
   const ref = useRef<HTMLDivElement>(null);
@@ -152,39 +110,23 @@ export default function TechStackSection() {
                 {group.title}
               </h3>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                 {group.skills.map((skill, skillIndex) => (
-                  <div key={skill.name} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ fontSize: 15, fontWeight: 500, color: 'var(--text-secondary)' }}>
-                        {skill.name}
-                      </span>
-                      <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--text-muted)' }}>
-                        {skill.level}%
-                      </span>
-                    </div>
-                    {/* Progress Bar Track */}
-                    <div style={{
-                      width: '100%',
-                      height: 6,
-                      background: 'var(--border)',
-                      borderRadius: 99,
-                      overflow: 'hidden',
-                    }}>
-                      {/* Progress Bar Fill */}
-                      <motion.div
-                        custom={skill.level}
-                        variants={barVariant}
-                        initial="hidden"
-                        animate={inView ? 'show' : 'hidden'}
-                        style={{
-                          height: '100%',
-                          background: 'var(--text-primary)', 
-                          borderRadius: 99,
-                        }}
-                      />
-                    </div>
-                  </div>
+                  <motion.span
+                    key={skill}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+                    transition={{ duration: 0.4, delay: 0.25 + groupIndex * 0.08 + skillIndex * 0.04, ease }}
+                    className="tech-badge"
+                    style={{
+                      padding: '9px 14px',
+                      fontSize: 13,
+                      fontWeight: 600,
+                      color: 'var(--text-secondary)',
+                    }}
+                  >
+                    {skill}
+                  </motion.span>
                 ))}
               </div>
             </motion.div>

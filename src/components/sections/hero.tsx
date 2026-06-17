@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { GitBranch, Mail, Code2 } from 'lucide-react';
 import { PROFILE } from '@/data/portfolio';
@@ -98,7 +97,7 @@ export default function HeroSection() {
               fontSize: 13, fontWeight: 600, letterSpacing: '0.12em', 
               textTransform: 'uppercase', color: 'var(--text-secondary)' 
             }}>
-              Frontend Architect
+              Mobile App Builder
             </span>
           </motion.div>
 
@@ -115,10 +114,7 @@ export default function HeroSection() {
               color: 'var(--text-primary)',
             }}
           >
-            Crafting premium <br/>
-            <span style={{ 
-              color: 'var(--text-muted)'
-            }}>digital experiences.</span>
+            {PROFILE.title}
           </motion.h1>
 
           {/* Refined Bio/Subtitle */}
@@ -133,7 +129,7 @@ export default function HeroSection() {
               fontWeight: 400,
             }}
           >
-            Specializing in high-performance web applications, fluid micro-interactions, and scalable design systems with an obsession for detail.
+            {PROFILE.tagline}
           </motion.p>
 
           {/* Minimal, Magnetic CTAs */}
@@ -271,7 +267,7 @@ export default function HeroSection() {
               Current Focus
             </span>
             <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary)' }}>
-              Agentic AI Systems
+              Flutter Android Apps
             </span>
           </motion.div>
         </motion.div>

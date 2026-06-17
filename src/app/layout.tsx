@@ -9,37 +9,37 @@ const inter = Inter({
   display: 'swap',
 });
 
+const seoDescription =
+  'CS student building Flutter mobile apps, web projects with React/Next.js, and exploring AI integration. Based in Nashik.';
+
 export const metadata: Metadata = {
-  title: 'Gaurav Khairnar — AI Engineer & Full Stack Developer',
-  description:
-    'Portfolio of Gaurav Khairnar — AI Engineer, Full Stack Developer, MERN & Flutter Developer, Open Source Contributor, and Tech Innovator building next-generation products and systems.',
+  title: 'Gaurav Khairnar — Flutter & Full Stack Developer',
+  description: seoDescription,
   keywords: [
     'Gaurav Khairnar',
-    'AI Engineer',
-    'Full Stack Developer',
-    'MERN Stack',
     'Flutter Developer',
-    'Open Source',
+    'Full Stack Developer',
+    'Mobile App Builder',
+    'Android Developer',
+    'Firebase',
+    'REST APIs',
+    'Dart',
     'Portfolio',
-    'React',
-    'Next.js',
-    'Node.js',
-    'Python',
-    'Machine Learning',
+    'AI Integration',
   ],
   authors: [{ name: 'Gaurav Khairnar', url: 'https://github.com/gaurav-khairnar' }],
   creator: 'Gaurav Khairnar',
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    title: 'Gaurav Khairnar — AI Engineer & Full Stack Developer',
-    description: 'Building next-generation AI systems, full-stack platforms, and developer ecosystems.',
+    title: 'Gaurav Khairnar — Flutter & Full Stack Developer',
+    description: seoDescription,
     siteName: 'Gaurav Khairnar Portfolio',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Gaurav Khairnar — AI Engineer & Full Stack Developer',
-    description: 'Building next-generation AI systems, full-stack platforms, and developer ecosystems.',
+    title: 'Gaurav Khairnar — Flutter & Full Stack Developer',
+    description: seoDescription,
     creator: '@gauravkhairnar',
   },
   robots: {

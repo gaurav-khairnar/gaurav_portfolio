@@ -5,6 +5,7 @@ import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { GitBranch, Link, Mail, ArrowRight, MapPin, Send } from 'lucide-react';
 import { PROFILE } from '@/data/portfolio';
 import toast from 'react-hot-toast';
+import emailjs from '@emailjs/browser';
 
 const SOCIAL_LINKS = [
   { icon: GitBranch, label: 'GitHub', handle: '@gaurav-khairnar', href: PROFILE.github, color: 'var(--text-primary)' },
@@ -20,14 +21,36 @@ export default function ContactSection() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
     setSending(true);
+
     try {
-      // Would integrate Resend here
-      await new Promise(r => setTimeout(r, 1500));
-      toast.success('Message sent! I\'ll get back to you soon.');
-      setForm({ name: '', email: '', message: '' });
-    } catch {
-      toast.error('Failed to send. Please try email directly.');
+      await emailjs.send(
+        'service_qqbsanq',
+        'template_x5nzjth',
+        {
+          from_name: form.name,
+          from_email: form.email,
+          message: form.message,
+        },
+        'YoSMyR7EU5c6bg5jM'
+      );
+
+      toast.success("Message sent! I'll get back to you soon.");
+
+      setForm({
+        name: '',
+        email: '',
+        message: '',
+      });
+
+
+    } catch (error) {
+      console.error(error);
+
+      toast.error(
+        'Failed to send. Please try email directly.'
+      );
     } finally {
       setSending(false);
     }
@@ -35,7 +58,7 @@ export default function ContactSection() {
 
   const fadeUp = (delay = 0) => ({
     hidden: { opacity: 0, y: 30, filter: 'blur(6px)' },
-    show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.7, delay, ease: [0.23, 1, 0.32, 1] as any } },
+    show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.7, delay, ease: [0.23, 1, 0.32, 1] as const } },
   });
 
   return (
@@ -98,7 +121,7 @@ export default function ContactSection() {
               {/* Location */}
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 32, color: 'var(--text-secondary)' }}>
                 <MapPin size={16} style={{ color: 'var(--accent-cyan)' }} />
-                <span style={{ fontSize: 15 }}>Kolhapur, Maharashtra, India</span>
+                <span style={{ fontSize: 15 }}>{PROFILE.location}</span>
               </div>
 
               {/* Social links */}

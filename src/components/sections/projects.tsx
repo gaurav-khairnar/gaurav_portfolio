@@ -2,12 +2,13 @@
 
 import { useRef, useState } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
-import { ExternalLink, GitBranch, ArrowRight, Layers, Zap } from 'lucide-react';
+import { GitBranch, Layers, Zap } from 'lucide-react';
 import { PROJECTS } from '@/data/portfolio';
 
-const FILTER_TAGS = ['all', 'full-stack', 'ai', 'mobile', 'iot'];
+const FILTER_TAGS = ['all', 'mobile', 'web', 'ai'];
 const STATUS_COLORS: Record<string, string> = {
   'In Development': 'var(--accent-cyan)',
+  'In Progress': 'var(--accent-cyan)',
   Completed: 'var(--accent-green)',
   Deployed: '#22C55E',
   Active: '#F59E0B',
@@ -25,7 +26,6 @@ export default function ProjectsSection() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
   const [activeFilter, setActiveFilter] = useState('all');
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   const filtered = activeFilter === 'all'
     ? PROJECTS
@@ -115,8 +115,6 @@ export default function ProjectsSection() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.08, duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
-                onHoverStart={() => setHoveredId(project.id)}
-                onHoverEnd={() => setHoveredId(null)}
                 style={{ cursor: 'none' }}
               >
                 {/* Thumbnail */}
@@ -257,40 +255,21 @@ export default function ProjectsSection() {
                   </div>
 
                   {/* CTAs */}
-                  <div style={{ display: 'flex', gap: 10 }}>
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-outline"
-                      style={{ flex: 1, justifyContent: 'center', padding: '10px 16px', fontSize: 13 }}
-                      data-cursor-hover
-                    >
-                      <GitBranch size={14} />
-                      Code
-                    </a>
-                    {project.live ? (
+                  {project.github && (
+                    <div style={{ display: 'flex', gap: 10 }}>
                       <a
-                        href={project.live}
+                        href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-primary"
+                        className="btn-outline"
                         style={{ flex: 1, justifyContent: 'center', padding: '10px 16px', fontSize: 13 }}
                         data-cursor-hover
                       >
-                        <ExternalLink size={14} />
-                        Live
+                        <GitBranch size={14} />
+                        Code
                       </a>
-                    ) : (
-                      <motion.button
-                        className="btn-primary"
-                        style={{ flex: 1, justifyContent: 'center', padding: '10px 16px', fontSize: 13, opacity: 0.6, cursor: 'default' }}
-                        disabled
-                      >
-                        Coming Soon
-                      </motion.button>
-                    )}
-                  </div>
+                    </div>
+                  )}
                 </div>
               </motion.div>
             ))}

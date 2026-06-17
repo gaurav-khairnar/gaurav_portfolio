@@ -17,7 +17,10 @@ export async function GET() {
     );
 
     // Streak calculation
-    const allDays = contributions.flatMap(w => w.contributionDays).reverse();
+    const allDays = contributions
+      .flatMap(w => w.contributionDays)
+      .filter(day => new Date(day.date) <= new Date())
+      .reverse();
     let currentStreak = 0;
     for (const day of allDays) {
       if (day.contributionCount > 0) currentStreak++;

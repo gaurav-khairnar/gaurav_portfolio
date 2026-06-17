@@ -1,9 +1,9 @@
 import { Variants, Transition } from 'framer-motion';
 
 // Type-safe cubic bezier easing for Framer Motion
-export const ease = [0.16, 1, 0.3, 1] as any;
-export const easeSmooth = [0.16, 1, 0.3, 1] as any;
-export const easeOut = [0.16, 1, 0.3, 1] as any;
+export const ease = [0.16, 1, 0.3, 1] as const;
+export const easeSmooth = [0.16, 1, 0.3, 1] as const;
+export const easeOut = [0.16, 1, 0.3, 1] as const;
 
 // Reusable transition presets
 export const transitionBase: Transition = {

@@ -185,11 +185,11 @@ export default function GitHubEcosystem() {
   const totalLangCount = langEntries.reduce((a, [, v]) => a + v, 0);
 
   const stats = [
-    { icon: GitBranch, label: 'Repositories', value: data?.user?.public_repos || 20, color: 'var(--accent-cyan)' },
-    { icon: Zap, label: 'Contributions (yr)', value: data?.totalContributions || 480, color: 'var(--accent-green)' },
+    { icon: GitBranch, label: 'Repositories', value: data?.user?.public_repos ?? data?.repos?.length ?? 0, color: 'var(--accent-cyan)' },
+    { icon: Zap, label: 'Contributions (yr)', value: data?.totalContributions ?? 0, color: 'var(--accent-green)' },
     { icon: Star, label: 'Stars Earned', value: totalStars, color: '#F59E0B' },
-    { icon: Users, label: 'Followers', value: data?.user?.followers || 8, color: 'var(--accent-purple)' },
-    { icon: Activity, label: 'Current Streak', value: `${data?.currentStreak || 0}d`, color: '#EF4444' },
+    { icon: Users, label: 'Followers', value: data?.user?.followers ?? 0, color: 'var(--accent-purple)' },
+    { icon: Activity, label: 'Current Streak', value: `${data?.currentStreak ?? 0}d`, color: '#EF4444' },
     { icon: GitPullRequest, label: 'Open Source PRs', value: 10, color: '#22C55E' },
   ];
 

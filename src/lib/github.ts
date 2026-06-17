@@ -1,3 +1,5 @@
+import { GITHUB_USERNAME } from '@/data/portfolio';
+
 export interface GitHubStats {
   login: string;
   name: string;
@@ -37,12 +39,11 @@ export interface ContributionWeek {
   contributionDays: ContributionDay[];
 }
 
-const GITHUB_USERNAME = 'gaurav-khairnar';
-const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
+const GITHUB_TOKEN = process.env.GITHUB_TOKEN?.trim();
 
 const headers: HeadersInit = {
   Accept: 'application/vnd.github.v3+json',
-  ...(GITHUB_TOKEN && { Authorization: `Bearer ${GITHUB_TOKEN}` }),
+  ...(GITHUB_TOKEN ? { Authorization: `Bearer ${GITHUB_TOKEN}` } : {}),
 };
 
 export async function getGitHubUser(): Promise<GitHubStats | null> {
@@ -76,13 +77,12 @@ export async function getGitHubRepos(): Promise<GitHubRepo[]> {
 
 export async function getContributionData(): Promise<ContributionWeek[]> {
   if (!GITHUB_TOKEN) {
-    // Return simulated data when no token available
     return generateSimulatedContributions();
   }
 
   const query = `
-    query {
-      user(login: "${GITHUB_USERNAME}") {
+    query Contributions($login: String!) {
+      user(login: $login) {
         contributionsCollection {
           contributionCalendar {
             weeks {
@@ -102,11 +102,14 @@ export async function getContributionData(): Promise<ContributionWeek[]> {
     const res = await fetch('https://api.github.com/graphql', {
       method: 'POST',
       headers: { ...headers, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query }),
+      body: JSON.stringify({ query, variables: { login: GITHUB_USERNAME } }),
       next: { revalidate: 3600 },
     });
     if (!res.ok) throw new Error(`GraphQL error: ${res.status}`);
     const data = await res.json();
+    if (data.errors?.length) {
+      throw new Error(data.errors.map((error: { message: string }) => error.message).join('; '));
+    }
     return data?.data?.user?.contributionsCollection?.contributionCalendar?.weeks ?? [];
   } catch (err) {
     console.error('Failed to fetch contributions:', err);

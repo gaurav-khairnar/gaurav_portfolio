@@ -43,7 +43,7 @@ export default function Footer() {
               </span>
             </div>
             <p style={{ fontSize: 13, color: 'var(--text-muted)', lineHeight: 1.7 }}>
-              Building intelligent systems and developer ecosystems from Kolhapur, India.
+              Building production-ready Android apps from Nashik, Maharashtra.
             </p>
           </div>
 
